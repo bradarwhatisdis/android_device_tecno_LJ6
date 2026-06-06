@@ -1,0 +1,13 @@
+cc_library_shared {
+    name: "libinit_TECNO-LJ6",
+    srcs: ["init_TECNO-LJ6.cpp"],
+    export_include_dirs: ["."],
+    target: {
+        vendor: {
+            available: true,
+        },
+        recovery: {
+            available: true,
+        },
+    },
+}

@@ -1,0 +1,31 @@
+# Copyright (C) 2024 The LineageOS Project
+#
+# SPDX-License-Identifier: Apache-2.0
+
+on early-init
+    # Ensure hardware platform is set for HAL resolution
+    setprop ro.hardware mt6789
+
+on init
+    # Create tmpfs mount points needed in recovery
+    mkdir /tmp 0777 root root
+
+on fs
+    mount_all /first_stage_ramdisk/fstab.mt6789 --early
+
+on late-fs
+    # Start keymaster HALs before decryption
+    class_start early_hal
+    wait_for_prop hwservicemanager.ready "true"
+    start vendor.keymaster-4-0
+    start vendor.keymaster-4-0-trustonic
+    start vendor.keymaster-4-1-beanpod
+    start vendor.keymint-default
+    exec_start wait_for_keymaster
+    mount_all /first_stage_ramdisk/fstab.mt6789 --late
+
+on property:sys.usb.config=adb
+    start adbd
+
+on property:sys.usb.config=none && property:sys.usb.configfs=1
+    stop adbd
