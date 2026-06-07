@@ -112,7 +112,7 @@ TARGET_RECOVERY_DEVICE_MODULES += \
     libinit_TECNO-LJ6
 
 # Init
-TARGET_INIT_VENDOR_LIB := libinit_TECNO-LJ6
+# TARGET_INIT_VENDOR_LIB is deprecated, use soong_config_set in device.mk instead
 
 # Security patch level
 VENDOR_SECURITY_PATCH := 2025-04-05

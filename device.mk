@@ -103,5 +103,8 @@ PRODUCT_COPY_FILES += \
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
 
+# Init - soong config (replaces deprecated TARGET_INIT_VENDOR_LIB)
+$(call soong_config_set,libinit,vendor_init_lib,libinit_TECNO-LJ6)
+
 # Inherit the proprietary files
 $(call inherit-product, vendor/tecno/LJ6/LJ6-vendor.mk)
